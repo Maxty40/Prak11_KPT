@@ -1,0 +1,14 @@
+syntax = "proto3";
+ 
+package kalkulator;
+ 
+service Kalkulator {
+  rpc Tambah (TambahRequest) returns (TambahReply);              // unary
+  rpc Kali (TambahRequest) returns (TambahReply);   // unary baru
+  rpc HitungMundur (HitungMundurRequest) returns (stream Tick);  // streaming
+}
+ 
+message TambahRequest { int32 a = 1; int32 b = 2; }
+message TambahReply   { int32 hasil = 1; }
+message HitungMundurRequest { int32 mulai = 1; }
+message Tick { int32 nilai = 1; }
